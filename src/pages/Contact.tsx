@@ -117,6 +117,7 @@ export default function Contact() {
                       <div>
                         <label htmlFor="contact-name" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Full Name *</label>
                         <input
+                        id="contact-name"
                           type="text"
                           name="name"
                           required
@@ -129,6 +130,7 @@ export default function Contact() {
                       <div>
                         <label htmlFor="contact-email" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Email *</label>
                         <input
+                        id="contact-email"
                           type="email"
                           name="email"
                           required
@@ -143,6 +145,7 @@ export default function Contact() {
                       <div>
                         <label htmlFor="contact-company" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Company</label>
                         <input
+                        id="contact-company"
                           type="text"
                           name="company"
                           value={formData.company}
@@ -154,6 +157,7 @@ export default function Contact() {
                       <div>
                         <label htmlFor="contact-phone" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Phone</label>
                         <input
+                        id="contact-phone"
                           type="tel"
                           name="phone"
                           value={formData.phone}
@@ -166,6 +170,7 @@ export default function Contact() {
                     <div className="mb-6">
                       <label htmlFor="contact-service" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Service Interest</label>
                       <select
+                        id="contact-service"
                         name="service"
                         value={formData.service}
                         onChange={handleChange}
@@ -185,6 +190,7 @@ export default function Contact() {
                     <div className="mb-6">
                       <label htmlFor="contact-message" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Message</label>
                       <textarea
+                        id="contact-message"
                         name="message"
                         rows={4}
                         value={formData.message}
