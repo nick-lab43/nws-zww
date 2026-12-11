@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ScrollReveal } from '@/components/shared/ScrollReveal';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,7 +15,22 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    const subject = encodeURIComponent(`Website enquiry from ${formData.name}`);
+    const body = encodeURIComponent([
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Company: ${formData.company || 'Not provided'}`,
+      `Phone: ${formData.phone || 'Not provided'}`,
+      `Service: ${formData.service || 'Not specified'}`,
+      '',
+      'Message:',
+      formData.message || 'No message provided',
+    ].join('\\n'));
+
+    // No receiving API is configured. Open the visitor's email client instead
+    // of displaying a false successful-submission confirmation.
+    window.location.href = `mailto:info@nextwebsolutions.co.zw?subject=${subject}&body=${body}`;
+    setStatusMessage('Your email application should open with this enquiry prepared. If it does not, email info@nextwebsolutions.co.zw directly.');
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -97,21 +112,10 @@ export default function Contact() {
             {/* Contact Form */}
             <div className="lg:col-span-3">
               <ScrollReveal delay={0.15}>
-                {submitted ? (
-                  <div className="bg-[#1E1E1E] rounded-[20px] border border-[#2B2B2B] p-8 md:p-12 text-center">
-                    <div className="w-16 h-16 rounded-full bg-[#00C26E]/10 flex items-center justify-center mx-auto mb-6">
-                      <CheckCircle2 size={32} className="text-[#00C26E]" />
-                    </div>
-                    <h3 className="text-[#F5F5F5] font-semibold text-2xl mb-4">Thank You!</h3>
-                    <p className="text-[#B5B5B5]">
-                      We&apos;ve received your message and will get back to you within 24 hours.
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="bg-[#1E1E1E] rounded-[20px] border border-[#2B2B2B] p-8">
+                <form onSubmit={handleSubmit} className="bg-[#1E1E1E] rounded-[20px] border border-[#2B2B2B] p-8">
                     <div className="grid md:grid-cols-2 gap-6 mb-6">
                       <div>
-                        <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Full Name *</label>
+                        <label htmlFor="contact-name" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Full Name *</label>
                         <input
                           type="text"
                           name="name"
@@ -123,7 +127,7 @@ export default function Contact() {
                         />
                       </div>
                       <div>
-                        <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Email *</label>
+                        <label htmlFor="contact-email" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Email *</label>
                         <input
                           type="email"
                           name="email"
@@ -137,7 +141,7 @@ export default function Contact() {
                     </div>
                     <div className="grid md:grid-cols-2 gap-6 mb-6">
                       <div>
-                        <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Company</label>
+                        <label htmlFor="contact-company" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Company</label>
                         <input
                           type="text"
                           name="company"
@@ -148,7 +152,7 @@ export default function Contact() {
                         />
                       </div>
                       <div>
-                        <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Phone</label>
+                        <label htmlFor="contact-phone" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Phone</label>
                         <input
                           type="tel"
                           name="phone"
@@ -160,7 +164,7 @@ export default function Contact() {
                       </div>
                     </div>
                     <div className="mb-6">
-                      <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Service Interest</label>
+                      <label htmlFor="contact-service" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Service Interest</label>
                       <select
                         name="service"
                         value={formData.service}
@@ -179,7 +183,7 @@ export default function Contact() {
                       </select>
                     </div>
                     <div className="mb-6">
-                      <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Message</label>
+                      <label htmlFor="contact-message" className="text-[#B5B5B5] text-sm font-medium mb-2 block">Message</label>
                       <textarea
                         name="message"
                         rows={4}
@@ -190,10 +194,12 @@ export default function Contact() {
                       />
                     </div>
                     <button type="submit" className="btn-primary-nws w-full md:w-auto">
-                      <Send size={16} className="mr-2" /> Send Message
+                      <Send size={16} className="mr-2" /> Open Email to Send
                     </button>
+                    <p role="status" aria-live="polite" className="text-[#B5B5B5] text-sm mt-4">
+                      {statusMessage}
+                    </p>
                   </form>
-                )}
               </ScrollReveal>
             </div>
           </div>
