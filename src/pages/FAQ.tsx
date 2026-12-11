@@ -8,7 +8,7 @@ const faqs = [
     category: 'General',
     questions: [
       { q: 'What services does Next Web Solutions offer?', a: 'We offer comprehensive technology services including IT consulting, managed IT services, custom business solutions, web development, office infrastructure design, and data analytics services.' },
-      { q: 'Where are you located?', a: 'We are based in Harare, Zimbabwe, and serve clients throughout the country.' },
+      { q: 'Where are you located?', a: 'We work with organisations in Zimbabwe. Contact us to discuss your location and requirements.' },
       { q: 'Do you work with small businesses?', a: 'Absolutely. We work with businesses of all sizes, from startups to established enterprises, and tailor our solutions to match your scale and budget.' },
     ],
   },
@@ -22,8 +22,8 @@ const faqs = [
   {
     category: 'Managed IT',
     questions: [
-      { q: 'What is included in your managed IT services?', a: 'Our managed IT services include 24/7 system monitoring, proactive maintenance, help desk support, security management, backup management, and regular reporting.' },
-      { q: 'How quickly do you respond to issues?', a: 'We offer different service level agreements (SLAs) with response times ranging from 4 hours for standard issues to 1 hour for critical problems.' },
+      { q: 'What is included in your managed IT services?', a: 'Managed IT support can cover monitoring, maintenance, user support, security and backup coordination. The exact scope is agreed before an engagement begins.' },
+      { q: 'How quickly do you respond to issues?', a: 'Response arrangements depend on the agreed support scope and service level. We confirm these details during the proposal stage.' },
       { q: 'Can you support our existing infrastructure?', a: 'Yes, we can work with your existing technology stack and gradually recommend improvements where beneficial.' },
     ],
   },
@@ -46,7 +46,7 @@ const faqs = [
     category: 'Pricing',
     questions: [
       { q: 'How do you price your services?', a: 'Pricing depends on the scope and complexity of the engagement. We offer project-based pricing for defined deliverables and retainer models for ongoing services.' },
-      { q: 'Do you offer free consultations?', a: 'Yes, we offer a free initial consultation to understand your needs and discuss how we can help.' },
+      { q: 'Do you offer free consultations?', a: 'Contact us with an outline of your requirements. We will confirm the appropriate next step and any consultation arrangements.' },
     ],
   },
 ];
@@ -98,8 +98,11 @@ export default function FAQ() {
                         className="bg-[#1E1E1E] rounded-xl border border-[#2B2B2B] overflow-hidden"
                       >
                         <button
+                          id={`faq-trigger-${key}`}
                           onClick={() => toggle(key)}
-                          className="w-full flex items-center justify-between p-5 text-left"
+                          aria-expanded={isOpen}
+                          aria-controls={`faq-panel-${key}`}
+                          className="w-full flex items-center justify-between p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00C26E] focus-visible:outline-offset-[-3px]"
                         >
                           <span className="text-[#F5F5F5] font-medium pr-4">{faq.q}</span>
                           <ChevronDown
@@ -110,6 +113,10 @@ export default function FAQ() {
                           />
                         </button>
                         <div
+                          id={`faq-panel-${key}`}
+                          role="region"
+                          aria-labelledby={`faq-trigger-${key}`}
+                          hidden={!isOpen}
                           className={`overflow-hidden transition-all duration-250 ${
                             isOpen ? 'max-h-96' : 'max-h-0'
                           }`}
