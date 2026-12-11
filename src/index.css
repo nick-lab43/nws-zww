@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -42,6 +42,14 @@
     --nws-green-glow: rgba(0, 194, 110, 0.15);
     --nws-warning: #D8B348;
     --nws-error: #FF5A5A;
+
+    /* Editorial surfaces inspired by the Stardell design discipline */
+    --nws-paper: #F7F9F8;
+    --nws-paper-alt: #EEF3F0;
+    --nws-ink: #17231D;
+    --nws-ink-muted: #5F6D65;
+    --nws-line: #DCE5DF;
+    --nws-green-deep: #087A4B;
   }
 
   * {
@@ -235,5 +243,63 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Editorial layout utilities: use selectively to balance the dark brand shell. */
+@layer components {
+  .section-light-nws {
+    background: var(--nws-paper);
+    color: var(--nws-ink);
+  }
+
+  .section-light-nws .heading-nws,
+  .section-light-nws h1,
+  .section-light-nws h2,
+  .section-light-nws h3 {
+    color: var(--nws-ink);
+  }
+
+  .section-light-nws .text-secondary-nws,
+  .section-light-nws .text-muted-nws {
+    color: var(--nws-ink-muted);
+  }
+
+  .card-editorial-nws {
+    background: #FFFFFF;
+    border: 1px solid var(--nws-line);
+    border-radius: 1rem;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .card-editorial-nws:hover {
+    border-color: rgba(0, 122, 75, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(23, 35, 29, 0.08);
+  }
+
+  .blueprint-grid-nws {
+    background-image:
+      linear-gradient(rgba(0, 122, 75, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 122, 75, 0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .focus-ring-nws:focus-visible,
+  .btn-primary-nws:focus-visible,
+  .btn-secondary-nws:focus-visible {
+    outline: 3px solid rgba(0, 194, 110, 0.55);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-editorial-nws:hover {
+    transform: none;
   }
 }
