@@ -1,0 +1,204 @@
+import { useState } from 'react';
+import { ScrollReveal } from '@/components/shared/ScrollReveal';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
+
+export default function Contact() {
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    service: '',
+    message: '',
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  return (
+    <main className="pt-20">
+      {/* Hero */}
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(0,194,110,0.06)_0%,transparent_50%)]" />
+        <div className="container-nws relative z-10">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto">
+              <div className="eyebrow-nws justify-center">
+                <span className="w-2 h-2 rounded-full bg-[#00C26E]" />
+                Contact Us
+              </div>
+              <h1 className="heading-nws text-4xl md:text-5xl mb-6">
+                Let&apos;s Discuss Your Technology Needs
+              </h1>
+              <p className="text-secondary-nws text-lg">
+                Whether you have a specific project in mind or just want to explore possibilities, we&apos;d love to hear from you.
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="section-spacing bg-[#111111]">
+        <div className="container-nws">
+          <div className="grid lg:grid-cols-5 gap-12">
+            {/* Contact Info */}
+            <div className="lg:col-span-2">
+              <ScrollReveal>
+                <h2 className="text-[#F5F5F5] font-semibold text-2xl mb-8">Get in Touch</h2>
+                <div className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#00C26E]/10 flex items-center justify-center shrink-0">
+                      <Mail size={20} className="text-[#00C26E]" />
+                    </div>
+                    <div>
+                      <h3 className="text-[#F5F5F5] font-medium mb-1">Email</h3>
+                      <p className="text-[#B5B5B5] text-sm">info@nextwebsolutions.co.zw</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#00C26E]/10 flex items-center justify-center shrink-0">
+                      <Phone size={20} className="text-[#00C26E]" />
+                    </div>
+                    <div>
+                      <h3 className="text-[#F5F5F5] font-medium mb-1">Phone</h3>
+                      <p className="text-[#B5B5B5] text-sm">+263 77 XXX XXXX</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#00C26E]/10 flex items-center justify-center shrink-0">
+                      <MapPin size={20} className="text-[#00C26E]" />
+                    </div>
+                    <div>
+                      <h3 className="text-[#F5F5F5] font-medium mb-1">Location</h3>
+                      <p className="text-[#B5B5B5] text-sm">Harare, Zimbabwe</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#00C26E]/10 flex items-center justify-center shrink-0">
+                      <Clock size={20} className="text-[#00C26E]" />
+                    </div>
+                    <div>
+                      <h3 className="text-[#F5F5F5] font-medium mb-1">Business Hours</h3>
+                      <p className="text-[#B5B5B5] text-sm">Mon - Fri: 8:00 AM - 5:00 PM</p>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
+
+            {/* Contact Form */}
+            <div className="lg:col-span-3">
+              <ScrollReveal delay={0.15}>
+                {submitted ? (
+                  <div className="bg-[#1E1E1E] rounded-[20px] border border-[#2B2B2B] p-8 md:p-12 text-center">
+                    <div className="w-16 h-16 rounded-full bg-[#00C26E]/10 flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle2 size={32} className="text-[#00C26E]" />
+                    </div>
+                    <h3 className="text-[#F5F5F5] font-semibold text-2xl mb-4">Thank You!</h3>
+                    <p className="text-[#B5B5B5]">
+                      We&apos;ve received your message and will get back to you within 24 hours.
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="bg-[#1E1E1E] rounded-[20px] border border-[#2B2B2B] p-8">
+                    <div className="grid md:grid-cols-2 gap-6 mb-6">
+                      <div>
+                        <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Full Name *</label>
+                        <input
+                          type="text"
+                          name="name"
+                          required
+                          value={formData.name}
+                          onChange={handleChange}
+                          className="w-full h-14 px-4 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[#F5F5F5] placeholder-[#7A7A7A] focus:border-[#00C26E] focus:outline-none transition-colors"
+                          placeholder="Your name"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Email *</label>
+                        <input
+                          type="email"
+                          name="email"
+                          required
+                          value={formData.email}
+                          onChange={handleChange}
+                          className="w-full h-14 px-4 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[#F5F5F5] placeholder-[#7A7A7A] focus:border-[#00C26E] focus:outline-none transition-colors"
+                          placeholder="your@email.com"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-6 mb-6">
+                      <div>
+                        <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Company</label>
+                        <input
+                          type="text"
+                          name="company"
+                          value={formData.company}
+                          onChange={handleChange}
+                          className="w-full h-14 px-4 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[#F5F5F5] placeholder-[#7A7A7A] focus:border-[#00C26E] focus:outline-none transition-colors"
+                          placeholder="Your company"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Phone</label>
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          className="w-full h-14 px-4 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[#F5F5F5] placeholder-[#7A7A7A] focus:border-[#00C26E] focus:outline-none transition-colors"
+                          placeholder="+263..."
+                        />
+                      </div>
+                    </div>
+                    <div className="mb-6">
+                      <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Service Interest</label>
+                      <select
+                        name="service"
+                        value={formData.service}
+                        onChange={handleChange}
+                        className="w-full h-14 px-4 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[#F5F5F5] focus:border-[#00C26E] focus:outline-none transition-colors appearance-none"
+                      >
+                        <option value="">Select a service</option>
+                        <option value="consulting">IT Consulting</option>
+                        <option value="managed-it">Managed IT Services</option>
+                        <option value="business-solutions">Business Solutions</option>
+                        <option value="web-solutions">Web Solutions</option>
+                        <option value="infrastructure">Office Infrastructure</option>
+                        <option value="analytics">Data & Analytics</option>
+                        <option value="startup">Startup Services</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+                    <div className="mb-6">
+                      <label className="text-[#B5B5B5] text-sm font-medium mb-2 block">Message</label>
+                      <textarea
+                        name="message"
+                        rows={4}
+                        value={formData.message}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[#F5F5F5] placeholder-[#7A7A7A] focus:border-[#00C26E] focus:outline-none transition-colors resize-none"
+                        placeholder="Tell us about your project or needs..."
+                      />
+                    </div>
+                    <button type="submit" className="btn-primary-nws w-full md:w-auto">
+                      <Send size={16} className="mr-2" /> Send Message
+                    </button>
+                  </form>
+                )}
+              </ScrollReveal>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
