@@ -95,6 +95,8 @@ export default function Navbar() {
                 {link.children ? (
                   <button
                     onClick={() => setServicesOpen(!servicesOpen)}
+                    aria-expanded={servicesOpen}
+                    aria-controls="desktop-services-menu"
                     className={`flex items-center gap-1.5 text-sm font-medium transition-colors duration-180 ${
                       isActive(link.href)
                         ? 'text-[#00C26E]'
@@ -127,7 +129,7 @@ export default function Navbar() {
 
                 {/* Mega Menu */}
                 {link.children && servicesOpen && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-[640px] glass-card rounded-[22px] p-6 shadow-2xl z-50">
+                  <div id="desktop-services-menu" className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-[640px] glass-card rounded-[22px] p-6 shadow-2xl z-50">
                     <div className="grid grid-cols-2 gap-3">
                       {link.children.map((child) => (
                         <Link
@@ -172,6 +174,8 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
+        id="mobile-navigation"
+        aria-hidden={!mobileOpen}
         className={`fixed inset-0 z-40 lg:hidden transition-all duration-350 ${
           mobileOpen ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
@@ -198,7 +202,7 @@ export default function Navbar() {
                       />
                     </button>
                     {servicesOpen && (
-                      <div className="pl-4 pb-2 flex flex-col gap-1">
+                      <div id="mobile-services-menu" className="pl-4 pb-2 flex flex-col gap-1">
                         {link.children.map((child) => (
                           <Link
                             key={child.href}
