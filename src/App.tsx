@@ -14,6 +14,7 @@ import Industries from './pages/Industries';
 import Insights from './pages/Insights';
 import Contact from './pages/Contact';
 import FAQ from './pages/FAQ';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/insights" element={<Insights />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/faq" element={<FAQ />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
